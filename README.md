@@ -11,10 +11,8 @@ the files in `results/m2/`, with graphs, in the order of the deck:
 4. Pipeline check on the practice data (kiddie): our scores vs the paper's code, Kendall tau
 5. Judges: Qwen3-4B (Mac, MLX) vs Qwen2.5-7B (Kaggle, vLLM): grade distributions, agreement, speed and
    GPU-hours per track
-6. Next steps
 
-The last cell compares each computed number with the claim on the slide. The notebook is committed with its
-outputs, so it can be read on GitHub without running it.
+The notebook is committed with its outputs, so it can be read on GitHub without running it.
 
 `notebooks/kaggle_grade.ipynb` is the GPU grading pipeline (Kaggle, 2x T4, vLLM). It produced the Kaggle files in
 `results/m2/kaggle/`.
