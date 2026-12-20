@@ -1,152 +1,82 @@
-# Adaptive Nugget Banks: Project Materials
+# Adaptive Nugget Banks: M2 submission
 
-Starting materials for the *Adaptive Nugget Banks for RAG Evaluation* project.
-Read [PROJECT_PLAN.md](PROJECT_PLAN.md) first.
+## Notebook
 
-Everything except this file, `PROJECT_PLAN.md` and `data/README.md` is copied unchanged
-from the online appendix of the paper this project builds on:
+`notebooks/m2_analysis.ipynb` is the place to start. It rebuilds every number on the M2 slides (18 Dec 2026) from
+the files in `results/m2/`, with graphs, in the order of the deck:
 
-> Laura Dietz, Naghmeh Farzi, Eugene Yang, Dawn Lawrie. *Too Many Questions: Deriving
-> Concise and Effective Nugget Banks.* SIGIR 2026. https://doi.org/10.1145/3805712.3809981
->
-> Appendix: https://github.com/laura-dietz/too-many-questions
-> (commit `d50b0729`, 2026-04-21; license CC0, see `too-many-questions/LICENSE`)
+1. Data inventory: topics and nuggets per track in the PrefNugget banks
+2. Repeats in the nugget banks: threshold sweep, sample pairs, share flagged, what survives de-duplication
+3. Invisible duplicates: recomputed from the bank files
+4. Pipeline check on the practice data (kiddie): our scores vs the paper's code, Kendall tau
+5. Judges: Qwen3-4B (Mac, MLX) vs Qwen2.5-7B (Kaggle, vLLM): grade distributions, agreement, speed and
+   GPU-hours per track
+6. Next steps
 
-You write your own code for this project. This folder contains no project code, only the
-paper's materials.
+The last cell compares each computed number with the claim on the slide. The notebook is committed with its
+outputs, so it can be read on GitHub without running it.
 
-## M2 submission (branch `m2-submission`, 20 Dec 2026)
+`notebooks/kaggle_grade.ipynb` is the GPU grading pipeline (Kaggle, 2x T4, vLLM). It produced the Kaggle files in
+`results/m2/kaggle/`.
 
-This branch adds what was presented at the second supervisor meeting (M2, 18 Dec 2026; deck "Adaptive Nugget
-Banks: M2 progress"), plus the code and configs the grading pipeline needs. The paper's materials above are
-unchanged.
+## Results
 
-### What is here
+`results/m2/` holds the raw result files behind the notebook. `results/m2/README.md` lists each file: what it is,
+the command and commit that made it, and where the notebook uses it.
 
-```
-├── notebooks/m2_analysis.ipynb     START HERE: every number on the M2 data/setup/findings slides, with graphs,
-│                                   computed from the files below (executed; outputs saved)
-├── results/m2/                     raw result files behind those numbers + README (what, which command, which commit)
-│   ├── bankstats/                  bank-only analysis: repeats, invisible duplicates, paper's baseline tau
-│   ├── grades/                     every kiddie grade from both judges, plus the long-prompt speed test
-│   ├── kaggle/                     Kaggle run summary (versions, timings, throughput, hours per track)
-│   └── figures/                    figures written by the notebook
-├── src/adaptive_nuggets/           our package (8 command-line tools: anb-grade, anb-compare-grades,
-│                                   anb-redundancy, anb-saturation, anb-adaptive, anb-export-leaderboard,
-│                                   anb-bankstats, anb-bench)
-├── tests/                          pytest (26 tests: grading end to end with a fake LLM, scoring and tau parity
-│                                   with the paper's code, bank statistics)
-├── notebooks/kaggle_grade.ipynb    GPU grading on Kaggle (vLLM, 2x T4); produced the results/m2/kaggle files
-├── configs/                        LLM endpoints used for M2 (mlx-local, kaggle-vllm) and per-track paths
-└── docs/
-    ├── lab_notebook.md             experiments E0-E4: prediction, command, commit, result for each
-    ├── data_access.md              where the TREC data lives and who gates it
-    ├── data_dictionary.md          what each data file and output column means
-    └── setup.md                    local and Kaggle setup
-```
+- `bankstats/`: bank-only analysis (repeats, invisible duplicates, the paper's baseline tau)
+- `grades/`: every kiddie grade from both judges, plus the long-prompt speed test
+- `kaggle/`: the Kaggle run summary (versions, timings, throughput, hours per track)
+- `figures/`: the figures the notebook writes
 
-Not included (kept on the development branch): the prompt-leak analysis (not presented at M2), configs for
-endpoints no presented result used (Groq, Ollama), and working notes. Commit ids quoted in
-`results/m2/README.md` and `docs/lab_notebook.md` refer to the development branch `prelim-results`, which is not
-published yet.
+## Source code
 
-### How to reproduce
+`src/adaptive_nuggets/` is our package. It has 8 command-line tools:
+
+| Tool | What it does |
+|---|---|
+| `anb-grade` | grades every (answer, nugget) pair once with the paper's prompt and saves every grade (the only LLM step) |
+| `anb-compare-grades` | agreement between two judges on the same pairs |
+| `anb-redundancy` | text similarity of each nugget to earlier nuggets of its topic |
+| `anb-bankstats` | bank-only analysis used in the notebook (repeats, duplicates, baseline tau) |
+| `anb-saturation` | RQ1: ranking quality (Kendall tau) as the bank grows from 1 to 20 nuggets |
+| `anb-adaptive` | RQ2/RQ3: per-topic bank sizes vs fixed sizes, and grading cost |
+| `anb-export-leaderboard` | leaderboard for any nugget subset, for the official meta-evaluation service |
+| `anb-bench` | grading throughput on long prompts |
+
+`tests/` has 26 tests: grading end to end with a fake LLM, scoring and tau parity with the paper's code, and the
+bank statistics.
+
+## How to run
+
+Set up (Python 3.13, tested on a Mac and on Kaggle):
 
 ```bash
-uv venv --python 3.13 && source .venv/bin/activate          # tested on Python 3.13 (Mac and Kaggle)
+uv venv --python 3.13 && source .venv/bin/activate
 uv pip install -e ./prefnugget-starterkit -e ".[dev,embed,notebook]"
-python -m nltk.downloader punkt punkt_tab stopwords          # autojudge-base needs these at import
-
-pytest -q                                                    # our tests (26)
-(cd prefnugget-starterkit && pytest -q -p no:cacheprovider)  # the paper's tests (20)
-HF_HUB_OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace notebooks/m2_analysis.ipynb   # ~15 s
+python -m nltk.downloader punkt punkt_tab stopwords
 ```
 
-- The notebook loads `results/m2/`. With `RECOMPUTE = True` it first reruns the bank analysis
-  (`anb-bankstats`, ~30 s), which reproduces the committed files exactly. It needs `all-MiniLM-L6-v2` in the
-  local Hugging Face cache; the notebook runs offline, so download it once first (~90 MB) if it is missing.
-- Regrading needs an LLM endpoint: see `docs/setup.md` (Mac: `mlx_lm.server`, then `anb-grade ... --llm-config
-  configs/llm/mlx-local.yml`; GPU: `notebooks/kaggle_grade.ipynb` on Kaggle). Kiddie grades from one model and
-  seed should match the stored ones closely but not necessarily bit for bit, because inference on different
-  hardware is not exactly deterministic.
+Run the tests and the notebook (offline, about 15 s):
 
-### LLMs used
-
-| Role | Model | Where | Used for |
-|---|---|---|---|
-| Judge (local smoke test) | Qwen3-4B-Instruct-2507, 4-bit MLX (`mlx-community/Qwen3-4B-Instruct-2507-4bit`) | MacBook Air M1 8 GB, `mlx_lm.server` 0.32.2 | 100 kiddie grades (lab notebook E3) |
-| Judge (GPU) | Qwen2.5-7B-Instruct, fp16 (`Qwen/Qwen2.5-7B-Instruct`) | Kaggle, 2x Tesla T4, vLLM 0.33.0 | 100 kiddie grades + 150 long-prompt grades (E4) |
-| Embedder (no LLM) | `sentence-transformers/all-MiniLM-L6-v2` | laptop CPU | similarity between nuggets (E1) |
-| Paper's judge (reference only) | gpt-oss-120b | not run by us | produced the banks and leaderboards in `data/judge-output/` |
-
-All grading uses the paper's prompt (`GradeNuggetAnswer`, 0-5) unchanged. The judge for the real runs is not
-fixed yet: Qwen2.5-7B is the current candidate because it fits Kaggle's free GPUs. A sample graded by
-gpt-oss-120b would show how far it is from the paper's model.
-
-### Data status
-
-- **Have:** the PrefNugget nugget banks and the paper's judge leaderboards (`data/judge-output/`), the paper's
-  tau tables (`data/empirical_data/`), and the synthetic practice data (`prefnugget-starterkit/data/kiddie/`).
-- **Missing:** the TREC Auto-Judge v0.2 system answers (password-gated) and the official scores (TIRA
-  meta-evaluation service only). The paper's repository has a folder per track, but `runs/`, `topics/` and
-  `eval/` are gitignored there (checked 20 Dec 2026). Details: `docs/data_access.md`.
-- So every result here uses only the banks or the kiddie data. The research questions (RQ1 saturation, RQ2
-  adaptive vs fixed banks, RQ3 cost) need the system answers. Once they arrive, grading RAGTIME, RAG and DRAGUN
-  once takes about 17 GPU-hours on Kaggle (notebook §5c).
-- TREC data is never committed (`trec-data/` and `outputs/` are gitignored). `results/m2/README.md` records the
-  check that the committed grade files contain only kiddie data.
-
-## What is here
-
-```
-├── PROJECT_PLAN.md                 the project: question, method, evaluation
-├── too-many-questions/
-│   ├── README.md                   the paper's appendix overview
-│   ├── prompts.md                  the PrefNugget prompts (the method you build on)
-│   ├── all_prompts.md              prompts of every method and variant in the paper
-│   ├── pseudocode.md               control logic of each phase
-│   └── LICENSE
-├── data/                           the paper's outputs; see data/README.md
-│   ├── judge-output/<track>/       nugget banks, leaderboards and configs per method
-│   ├── empirical_data/             correlations of every method with the official rankings
-│   └── full_empirical_result_analysis.pdf   all plots and tables
-└── prefnugget-starterkit/          the paper's code: PrefNugget, GroundedNugget, QueryOnlyNugget
+```bash
+pytest -q
+HF_HUB_OFFLINE=1 jupyter nbconvert --to notebook --execute --inplace notebooks/m2_analysis.ipynb
 ```
 
-The appendix README links to `empirical_data/` and `full_empirical_result_analysis.pdf`.
-In this folder both are in `data/`.
+The notebook reads `results/m2/`. Set `RECOMPUTE = True` in its first cell to rerun the bank analysis first
+(about 30 s). That needs the `sentence-transformers/all-MiniLM-L6-v2` model in the local Hugging Face cache
+(~90 MB). Set `RUN_TESTS = True` to run both test suites from the notebook.
 
-## Suggested reading order
+Regrade the kiddie data with a local model (Mac, MLX):
 
-1. The paper itself (ask your supervisor for the PDF if you do not have it).
-2. `too-many-questions/pseudocode.md`, then `too-many-questions/prompts.md`: what each
-   phase does and what the LLM is asked.
-3. `prefnugget-starterkit/README.md`, then the code in `prefnugget-starterkit/judges/`.
-   Start with `shared/rubric_common.py` (grading and scoring) and
-   `prefnugget/prefnugget_judge.py` (the full pipeline).
-4. `data/README.md`, then explore the files in `data/`.
+```bash
+uv pip install mlx-lm
+mlx_lm.server --model mlx-community/Qwen3-4B-Instruct-2507-4bit --port 8080
+anb-grade --track kiddie --banks tests/fixtures/kiddie.nuggets.jsonl \
+  --responses prefnugget-starterkit/data/kiddie/runs/repgen \
+  --llm-config configs/llm/mlx-local.yml --out outputs/grades/kiddie.qwen3-4b-mlx.grades.jsonl
+```
 
-## Running the starterkit
-
-See `prefnugget-starterkit/README.md` for setup and commands. It runs on any
-OpenAI-compatible LLM endpoint. The small synthetic `kiddie` dataset in
-`prefnugget-starterkit/data/kiddie/` is the cheapest way to test your setup.
-
-Never commit API keys (for example a `.env` file) or the TREC data to a shared repository.
-
-## Practical notes
-
-These issues are worth knowing about early:
-
-- **DSPy version.** The starterkit allows any `dspy>=3.0`, but DSPy 3.5 fails with its LLM
-  backend (`TypeError: Object of type Request is not JSON serializable`). Install DSPy 3.1,
-  the version the paper used: `pip install "dspy>=3.1,<3.2"`.
-- **Grading an existing bank.** `auto-judge run` can grade responses against a nugget bank
-  you already have, without generating new nuggets. See the `--nugget-banks` and
-  `--no-create-nuggets` options (`auto-judge run --help`).
-- **What gets saved.** The judge writes per-response totals (`*.eval.txt`), not the grade of
-  each individual nugget. Check what your analysis needs before you spend money on grading.
-- **Prompt caching.** Setting `CACHE_DIR` (see the starterkit README) caches LLM answers,
-  so repeating an identical run costs nothing.
-- **Two leaderboard column orders.** Leaderboard files come in two 4-column orders; see
-  `data/README.md`.
+On a GPU, run `notebooks/kaggle_grade.ipynb` on Kaggle (GPU T4 x2, internet on), with this repository attached
+as a dataset. Its first cell has the settings.

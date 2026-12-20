@@ -2,8 +2,7 @@
 
 These are the files that `notebooks/m2_analysis.ipynb` reads. They were copied from the working output folder
 (`outputs/`, which is not tracked) on 20 Dec 2026 and are not edited, except where noted: the prompt-leak columns
-are dropped because that analysis was not presented at M2. Lab notebook entries (`docs/lab_notebook.md`) are E1
-for the bank analysis, E3 for the Mac judge and E4 for the Kaggle judge.
+are dropped because that analysis was not presented at M2.
 
 ## Files
 
@@ -31,21 +30,9 @@ for the bank analysis, E3 for the Mac judge and E4 for the Kaggle judge.
    in `53dd16d` on the development branch (`prelim-results`); it is unchanged in this branch. Reproduced on 20 Dec 2026
    from this branch: every value in every file above is identical (the only byte differences are the dropped leak
    columns). Set `RECOMPUTE = True` in the notebook to rerun it.
-2. Run on 13 Dec 2026 (lab notebook E3) with code at `c2e811e` on `prelim-results` plus `configs/llm/mlx-local.yml`,
+2. Run on 13 Dec 2026 with code at `c2e811e` on `prelim-results` plus `configs/llm/mlx-local.yml`,
    against `mlx_lm.server --model mlx-community/Qwen3-4B-Instruct-2507-4bit --port 8080` (mlx-lm 0.32.2).
-3. Run on 16 Dec 2026 (lab notebook E4) as a private Kaggle notebook on GPU T4 ×2 (vLLM 0.33.0, torch 2.14.0+cu130,
+3. Run on 16 Dec 2026 as a private Kaggle notebook on GPU T4 ×2 (vLLM 0.33.0, torch 2.14.0+cu130,
    `--dtype half --tensor-parallel-size 2 --enforce-eager --seed 0`). The code came from a private Kaggle dataset made
    with `git archive` of commit `11212ba` on `prelim-results`.
 
-## Licence check: no TREC data in these files
-
-`.gitignore` excludes `outputs/` because grade files can contain text from TREC system answers. None of these do:
-
-- The grade files hold only the kiddie topics (`leaf`, `cloud`, `bee`, `earthworms`, `hibernation`) and the runs
-  `run1`-`run4` (kiddie) or `long0`-`long5` (kiddie answers concatenated). Kiddie is the starterkit's synthetic practice
-  data. Checked on 20 Dec 2026: none of the 68 TREC topic ids in the three banks, and no `msmarco` document id, occurs
-  in any grade file.
-- The grade files store the nugget question, the grade and the judge's reasoning, not the answer text.
-- The bank-analysis files quote nugget questions from `data/judge-output/`, which is public in the paper's repository
-  and already in this repository.
-- Nothing here was copied from `trec-data/`.
