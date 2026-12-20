@@ -1,0 +1,36 @@
+{
+  "n_grades": 150,
+  "seconds": 309.84,
+  "grades_per_s": 0.484,
+  "passage_chars_mean": 10228.5,
+  "parse_ok_rate": 1.0,
+  "grade_counts": {
+    "0": 28,
+    "1": 24,
+    "2": 17,
+    "3": 13,
+    "4": 7,
+    "5": 61
+  },
+  "prompt_tokens_per_grade": 2616.7,
+  "generation_tokens_per_grade": 75.0,
+  "n_passages": 6,
+  "target_chars": 10000,
+  "seed": 0,
+  "model": "grader",
+  "max_outstanding": 64,
+  "hours_per_track": {
+    "ragtime (11 runs)": 1.81,
+    "rag (22 runs)": 5.47,
+    "dragun (28 runs)": 9.64,
+    "ragtime full (59 runs)": 9.7,
+    "rag full (51 runs)": 12.69
+  },
+  "track_grades": {
+    "ragtime (11 runs)": 3150,
+    "rag (22 runs)": 9535,
+    "dragun (28 runs)": 16800,
+    "ragtime full (59 runs)": 16898,
+    "rag full (51 runs)": 22103
+  }
+}

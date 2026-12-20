@@ -1,0 +1,76 @@
+track,truth,method,measure,kendall,runs,one_swap
+ragtime,citation_support,Grounded (random resp.),AVG_GRADE,-0.0909090909,11,0.03636363636363636
+ragtime,citation_support,Grounded (random resp.),MAX_GRADE,0.0,11,0.03636363636363636
+ragtime,citation_support,Grounded (random resp.),NUGGET_COVERAGE,-0.0545454545,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded (random resp.),AVG_GRADE,0.7090909091,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded (random resp.),MAX_GRADE,0.4958005464,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded (random resp.),NUGGET_COVERAGE,0.7454545455,11,0.03636363636363636
+ragtime,citation_support,Grounded,AVG_GRADE,-0.0181818182,11,0.03636363636363636
+ragtime,citation_support,Grounded,MAX_GRADE,-0.1495915184,11,0.03636363636363636
+ragtime,citation_support,Grounded,NUGGET_COVERAGE,-0.0181818182,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded,AVG_GRADE,0.7818181818,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded,MAX_GRADE,0.6357639532,11,0.03636363636363636
+ragtime,nugget_coverage,Grounded,NUGGET_COVERAGE,0.7818181818,11,0.03636363636363636
+ragtime,citation_support,PrefNugget,AVG_GRADE,-0.0181818182,11,0.03636363636363636
+ragtime,citation_support,PrefNugget,MAX_GRADE,-0.055565084,11,0.03636363636363636
+ragtime,citation_support,PrefNugget,NUGGET_COVERAGE,-0.0545454545,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget,AVG_GRADE,0.7818181818,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget,MAX_GRADE,0.7593894812,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget,NUGGET_COVERAGE,0.7454545455,11,0.03636363636363636
+ragtime,citation_support,PrefNugget (random pairs),AVG_GRADE,-0.0181818182,11,0.03636363636363636
+ragtime,citation_support,PrefNugget (random pairs),MAX_GRADE,0.2076951008,11,0.03636363636363636
+ragtime,citation_support,PrefNugget (random pairs),NUGGET_COVERAGE,-0.0545454545,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget (random pairs),AVG_GRADE,0.7818181818,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget (random pairs),MAX_GRADE,0.6986107936,11,0.03636363636363636
+ragtime,nugget_coverage,PrefNugget (random pairs),NUGGET_COVERAGE,0.7454545455,11,0.03636363636363636
+ragtime,citation_support,QueryOnly,AVG_GRADE,0.0181818182,11,0.03636363636363636
+ragtime,citation_support,QueryOnly,MAX_GRADE,-0.0733975843,11,0.03636363636363636
+ragtime,citation_support,QueryOnly,NUGGET_COVERAGE,-0.0181818182,11,0.03636363636363636
+ragtime,nugget_coverage,QueryOnly,AVG_GRADE,0.8181818182,11,0.03636363636363636
+ragtime,nugget_coverage,QueryOnly,MAX_GRADE,0.6238794669,11,0.03636363636363636
+ragtime,nugget_coverage,QueryOnly,NUGGET_COVERAGE,0.7818181818,11,0.03636363636363636
+rag,strict_vital_score,Grounded (random resp.),AVG_GRADE,0.8461538462,22,0.008658008658008658
+rag,strict_vital_score,Grounded (random resp.),MAX_GRADE,0.5758108938,22,0.008658008658008658
+rag,strict_vital_score,Grounded (random resp.),NUGGET_COVERAGE,0.8205128205,22,0.008658008658008658
+rag,sub_coverage,Grounded (random resp.),AVG_GRADE,0.7435897436,22,0.008658008658008658
+rag,sub_coverage,Grounded (random resp.),MAX_GRADE,0.3791925398,22,0.008658008658008658
+rag,sub_coverage,Grounded (random resp.),NUGGET_COVERAGE,0.7179487179,22,0.008658008658008658
+rag,strict_vital_score,Grounded,AVG_GRADE,0.9487179487,22,0.008658008658008658
+rag,strict_vital_score,Grounded,MAX_GRADE,0.7390710889,22,0.008658008658008658
+rag,strict_vital_score,Grounded,NUGGET_COVERAGE,0.9230769231,22,0.008658008658008658
+rag,sub_coverage,Grounded,AVG_GRADE,0.6923076923,22,0.008658008658008658
+rag,sub_coverage,Grounded,MAX_GRADE,0.6315698396,22,0.008658008658008658
+rag,sub_coverage,Grounded,NUGGET_COVERAGE,0.6666666667,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget,AVG_GRADE,0.7692307692,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget,MAX_GRADE,0.8759854036,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget,NUGGET_COVERAGE,0.7179487179,22,0.008658008658008658
+rag,sub_coverage,PrefNugget,AVG_GRADE,0.8717948718,22,0.008658008658008658
+rag,sub_coverage,PrefNugget,MAX_GRADE,0.7713901315,22,0.008658008658008658
+rag,sub_coverage,PrefNugget,NUGGET_COVERAGE,0.6666666667,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget (random pairs),AVG_GRADE,0.7948717949,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget (random pairs),MAX_GRADE,0.6838852007,22,0.008658008658008658
+rag,strict_vital_score,PrefNugget (random pairs),NUGGET_COVERAGE,0.7948717949,22,0.008658008658008658
+rag,sub_coverage,PrefNugget (random pairs),AVG_GRADE,0.7435897436,22,0.008658008658008658
+rag,sub_coverage,PrefNugget (random pairs),MAX_GRADE,0.8129201442,22,0.008658008658008658
+rag,sub_coverage,PrefNugget (random pairs),NUGGET_COVERAGE,0.6923076923,22,0.008658008658008658
+rag,strict_vital_score,QueryOnly,AVG_GRADE,0.7948717949,22,0.008658008658008658
+rag,strict_vital_score,QueryOnly,MAX_GRADE,0.8312389335,22,0.008658008658008658
+rag,strict_vital_score,QueryOnly,NUGGET_COVERAGE,0.7948717949,22,0.008658008658008658
+rag,sub_coverage,QueryOnly,AVG_GRADE,0.8461538462,22,0.008658008658008658
+rag,sub_coverage,QueryOnly,MAX_GRADE,0.7013578502,22,0.008658008658008658
+rag,sub_coverage,QueryOnly,NUGGET_COVERAGE,0.7435897436,22,0.008658008658008658
+dragun,supportive,Grounded (random resp.),AVG_GRADE,0.7445652174,28,0.005291005291005291
+dragun,supportive,Grounded (random resp.),MAX_GRADE,0.6389158445,28,0.005291005291005291
+dragun,supportive,Grounded (random resp.),NUGGET_COVERAGE,0.7445652174,28,0.005291005291005291
+dragun,supportive,Grounded,AVG_GRADE,0.7173913043,28,0.005291005291005291
+dragun,supportive,Grounded,MAX_GRADE,0.7008553255,28,0.005291005291005291
+dragun,supportive,Grounded,NUGGET_COVERAGE,0.7282608696,28,0.005291005291005291
+dragun,supportive,PrefNugget,AVG_GRADE,0.722826087,28,0.005291005291005291
+dragun,supportive,PrefNugget,MAX_GRADE,0.746596777,28,0.005291005291005291
+dragun,supportive,PrefNugget,NUGGET_COVERAGE,0.7066907756,28,0.005291005291005291
+dragun,supportive,PrefNugget (random pairs),AVG_GRADE,0.7391304348,28,0.005291005291005291
+dragun,supportive,PrefNugget (random pairs),MAX_GRADE,0.7267868075,28,0.005291005291005291
+dragun,supportive,PrefNugget (random pairs),NUGGET_COVERAGE,0.7663043478,28,0.005291005291005291
+dragun,supportive,QueryOnly,AVG_GRADE,0.6195652174,28,0.005291005291005291
+dragun,supportive,QueryOnly,MAX_GRADE,0.6046653075,28,0.005291005291005291
+dragun,supportive,QueryOnly,NUGGET_COVERAGE,0.527173913,28,0.005291005291005291

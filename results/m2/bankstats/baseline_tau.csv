@@ -1,0 +1,8 @@
+measure,,,,AVG_GRADE,AVG_GRADE,AVG_GRADE,AVG_GRADE,AVG_GRADE,MAX_GRADE,MAX_GRADE,MAX_GRADE,MAX_GRADE,MAX_GRADE,NUGGET_COVERAGE,NUGGET_COVERAGE,NUGGET_COVERAGE,NUGGET_COVERAGE,NUGGET_COVERAGE
+method,,,,Grounded,Grounded (random resp.),PrefNugget,PrefNugget (random pairs),QueryOnly,Grounded,Grounded (random resp.),PrefNugget,PrefNugget (random pairs),QueryOnly,Grounded,Grounded (random resp.),PrefNugget,PrefNugget (random pairs),QueryOnly
+track,truth,runs,one_swap,,,,,,,,,,,,,,,
+dragun,supportive,28,0.005291005291005291,0.717,0.745,0.723,0.739,0.62,0.701,0.639,0.747,0.727,0.605,0.728,0.745,0.707,0.766,0.527
+rag,strict_vital_score,22,0.008658008658008658,0.949,0.846,0.769,0.795,0.795,0.739,0.576,0.876,0.684,0.831,0.923,0.821,0.718,0.795,0.795
+rag,sub_coverage,22,0.008658008658008658,0.692,0.744,0.872,0.744,0.846,0.632,0.379,0.771,0.813,0.701,0.667,0.718,0.667,0.692,0.744
+ragtime,citation_support,11,0.03636363636363636,-0.018,-0.091,-0.018,-0.018,0.018,-0.15,0.0,-0.056,0.208,-0.073,-0.018,-0.055,-0.055,-0.055,-0.018
+ragtime,nugget_coverage,11,0.03636363636363636,0.782,0.709,0.782,0.782,0.818,0.636,0.496,0.759,0.699,0.624,0.782,0.745,0.745,0.745,0.782

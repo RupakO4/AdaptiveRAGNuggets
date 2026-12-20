@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- adaptive-nuggets project ---
+# TREC Auto-Judge data: distributed under its own terms, never commit
+trec-data/
+# grades/outputs contain text derived from TREC responses
+outputs/
+# LLM response caches
+cache/
+llm-cache/
+# secrets
+.env
+*.key
+# uv
+uv.lock
+.DS_Store
+.idea/
+.Rhistory

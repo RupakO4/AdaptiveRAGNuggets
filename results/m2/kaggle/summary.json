@@ -1,0 +1,82 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "vllm_version_requested": "0.33.0",
+  "enforce_eager": true,
+  "smoke_test_only": true,
+  "started_utc": "2026-12-16T00:54:56Z",
+  "phases": {
+    "install_s": 285.9,
+    "model_download_s": 73.0,
+    "server_start_s": 140.0
+  },
+  "gpus": [
+    "Tesla T4, 15360 MiB, 580.178.04",
+    "Tesla T4, 15360 MiB, 580.178.04"
+  ],
+  "n_gpus": 2,
+  "python": "3.13.16",
+  "nvidia_smi_cuda": "CUDA Version: 13.0",
+  "code_from": "/kaggle/input/datasets/rupakrajpantha/adaptive-nuggets-code",
+  "vllm_torch_cuda": "0.33.0 2.14.0+cu130 13.0",
+  "kiddie": {
+    "n_grades": 100,
+    "seconds": 58.19,
+    "grades_per_s": 1.718,
+    "parse_ok_rate": 1.0,
+    "grade_counts": {
+      "0": 49,
+      "1": 8,
+      "2": 18,
+      "3": 6,
+      "4": 6,
+      "5": 13
+    },
+    "prompt_tokens_per_grade": 581.6,
+    "generation_tokens_per_grade": 64.3
+  },
+  "long": {
+    "n_grades": 150,
+    "seconds": 309.84,
+    "grades_per_s": 0.484,
+    "passage_chars_mean": 10228.5,
+    "parse_ok_rate": 1.0,
+    "grade_counts": {
+      "0": 28,
+      "1": 24,
+      "2": 17,
+      "3": 13,
+      "4": 7,
+      "5": 61
+    },
+    "prompt_tokens_per_grade": 2616.7,
+    "generation_tokens_per_grade": 75.0,
+    "n_passages": 6,
+    "target_chars": 10000,
+    "seed": 0,
+    "model": "grader",
+    "max_outstanding": 64,
+    "hours_per_track": {
+      "ragtime (11 runs)": 1.81,
+      "rag (22 runs)": 5.47,
+      "dragun (28 runs)": 9.64,
+      "ragtime full (59 runs)": 9.7,
+      "rag full (51 runs)": 12.69
+    },
+    "track_grades": {
+      "ragtime (11 runs)": 3150,
+      "rag (22 runs)": 9535,
+      "dragun (28 runs)": 16800,
+      "ragtime full (59 runs)": 16898,
+      "rag full (51 runs)": 22103
+    }
+  },
+  "hours_per_track_from_kiddie": {
+    "ragtime (11 runs)": 0.51,
+    "rag (22 runs)": 1.54,
+    "dragun (28 runs)": 2.72,
+    "ragtime full (59 runs)": 2.73,
+    "rag full (51 runs)": 3.57
+  },
+  "finished_utc": "2026-12-16T01:09:46Z",
+  "total_s": 866.9
+}

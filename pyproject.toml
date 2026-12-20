@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-nuggets"
+version = "0.1.0"
+description = "Adaptive nugget banks for RAG evaluation (Macquarie FSE summer project 19)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # LLM grading stack, pinned to versions tested together (see README.md, "Practical notes")
+    "dspy>=3.1,<3.2",            # DSPy 3.5 breaks the minima-llm backend
+    "autojudge-base>=1.2,<1.3",
+    "minima-llm>=0.2.8,<0.3",
+    # analysis
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "tqdm>=4.0",
+]
+
+[project.optional-dependencies]
+embed = ["sentence-transformers>=3.0"]        # semantic redundancy (falls back to TF-IDF without it)
+evaluate = ["autojudge-evaluate>=1.2,<1.3"]  # official meta-evaluation CLI, for cross-checking our tau
+dev = ["pytest>=7.0"]
+notebook = ["nbconvert>=7", "ipykernel>=6"]   # execute notebooks/m2_analysis.ipynb headless
+
+[project.scripts]
+anb-grade = "adaptive_nuggets.grade:main"
+anb-compare-grades = "adaptive_nuggets.calibrate:main"
+anb-redundancy = "adaptive_nuggets.redundancy:main"
+anb-saturation = "adaptive_nuggets.saturation:main"
+anb-adaptive = "adaptive_nuggets.adaptive:main"
+anb-export-leaderboard = "adaptive_nuggets.export:main"
+anb-bankstats = "adaptive_nuggets.bankstats:main"
+anb-bench = "adaptive_nuggets.bench:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# uv: install the paper's starterkit (unchanged) from the local folder
+[tool.uv.sources]
+prefnugget-starterkit = { path = "prefnugget-starterkit", editable = true }
+
+[dependency-groups]
+starterkit = ["prefnugget-starterkit"]

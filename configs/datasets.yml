@@ -1,0 +1,24 @@
+# Where things live per track. TREC Auto-Judge pilot data (v0.2) goes in trec-data/
+# (gitignored; never commit it). Adjust the paths once you know the archive's layout.
+tracks:
+  ragtime:
+    banks: data/judge-output/ragtime/tmp-iter20bothties-few.nuggets.jsonl
+    paper_eval: data/judge-output/ragtime/tmp-iter20bothties-few.eval.txt
+    responses: trec-data/ragtime/runs/
+    topics: trec-data/ragtime/topics.jsonl
+    truth: trec-data/ragtime/truth.ir_measures.txt
+    truth_measures: [nugget_coverage, citation_support]
+  rag:
+    banks: data/judge-output/rag/tmp-iter20bothties-few.nuggets.jsonl
+    paper_eval: data/judge-output/rag/tmp-iter20bothties-few.eval.txt
+    responses: trec-data/rag/runs/
+    topics: trec-data/rag/topics.jsonl
+    truth: trec-data/rag/truth.ir_measures.txt
+    truth_measures: [sub_coverage, strict_vital_score]
+  dragun:
+    banks: data/judge-output/dragun/tmp-iter20bothties-few.nuggets.jsonl
+    paper_eval: data/judge-output/dragun/tmp-iter20bothties-few.eval.txt
+    responses: trec-data/dragun/runs/
+    topics: trec-data/dragun/topics.jsonl
+    truth: trec-data/dragun/truth.ir_measures.txt
+    truth_measures: [supportive]

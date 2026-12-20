@@ -1,0 +1,8 @@
+# vLLM server started inside the Kaggle notebook (notebooks/kaggle_grade.ipynb)
+base_url: http://localhost:8000/v1
+model: grader            # --served-model-name in the notebook
+api_key: EMPTY
+max_outstanding: 64      # vLLM batches concurrent requests on the GPUs
+rpm: 0
+timeout_s: 600
+cache_dir: /kaggle/working/llm-cache

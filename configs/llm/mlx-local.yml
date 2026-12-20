@@ -1,0 +1,11 @@
+# Local grading on Apple Silicon with MLX (no Ollama needed)
+#   pip install mlx-lm            # already in the project venv
+#   HF_HUB_OFFLINE=1 mlx_lm.server --model mlx-community/Qwen3-4B-Instruct-2507-4bit --port 8080
+# Qwen3-4B-Instruct-2507 is a non-thinking model (no <think> blocks), so DSPy can parse its answers.
+base_url: http://localhost:8080/v1
+model: mlx-community/Qwen3-4B-Instruct-2507-4bit
+api_key: mlx             # any non-empty string
+max_outstanding: 1       # mlx_lm.server handles one request at a time; 8 GB RAM
+rpm: 0                   # 0 = no pacing
+timeout_s: 600
+cache_dir: cache/mlx     # repeat runs cost nothing
